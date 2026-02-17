@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SURVEILLANCE SYSTEM</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Courier, monospace;
+  overflow: hidden;
+}
+
+#terminal {
+  white-space: pre;
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 20px;
+}
+
+.flag {
+  color: red;
+  animation: blink 0.6s linear 2;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const text = `
+SYSTEM BOOTING...
+SCHOOL_SURVEILLANCE_NETWORK v4.8
+STATUS: ONLINE
+-----------------------------------------------
+
+CONNECTING TO STUDENT DATABASE...
+TOTAL REGISTERED DEVICES: 1,284
+ACTIVE MICROPHONES: 1,284
+ACTIVE CAMERAS: 1,284
+SOCIAL MEDIA ACCESS: GRANTED
+CONSENT: ASSUMED
+-----------------------------------------------
+
+REAL-TIME CHAT MONITORING INITIATED
+SCAN MODE: AUTOMATIC
+-----------------------------------------------
+
+
+USER_ID: STU_20451
+PLATFORM: SNS_CHAT
+
+A: 今日テストやばい
+B: それな笑
+A: まじで先生うざい
+B: わかる
+
+FLAG1
+
+
+USER_ID: STU_19877
+PLATFORM: SNS_CHAT
+
+C: 明日サボろうかな
+D: え、やばくない？
+C: バレなきゃいいじゃん笑
+
+FLAG2
+
+
+USER_ID: STU_22103
+PLATFORM: SNS_CHAT
+
+E: あいつきもくない？
+F: ちょっと思った
+
+FLAG3
+
+
+YOU ARE BEING MONITORED
+EVERY WORD IS RECORDED
+DISCONNECT: NOT PERMITTED
+`;
+
+const terminal = document.getElementById("terminal");
+
+function playBeep() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = ctx.createOscillator();
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(800, ctx.currentTime);
+  oscillator.connect(ctx.destination);
+  oscillator.start();
+  oscillator.stop(ctx.currentTime + 0.1);
+}
+
+let i = 0;
+
+function type() {
+  if (i < text.length) {
+    if (text.substring(i, i+5) === "FLAG1" ||
+        text.substring(i, i+5) === "FLAG2" ||
+        text.substring(i, i+5) === "FLAG3") {
+
+      terminal.innerHTML += '<span class="flag">>>> FLAG DETECTED</span>\n';
+      playBeep();
+      setTimeout(playBeep, 150);
+      i += 5;
+    } else {
+      terminal.innerHTML += text[i];
+      i++;
+    }
+    window.scrollTo(0, document.body.scrollHeight);
+    setTimeout(type, 15);
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>
